@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getContent } from "../../content";
 import { rangesOverlap } from "../../lib/availability";
 import { addDaysIso, inclusiveRange, monthCells, shiftMonth, todayInTimeZone } from "../../lib/dates";
-import { fill, formatMonth } from "../../lib/format";
-import type { Block, BookingRequest, SyncRun } from "../../lib/models";
-import { mapBlock, mapRequest, mapSync, type BlockRow, type RequestRow, type SyncRow } from "../../lib/rows";
+import { formatMonth } from "../../lib/format";
+import type { Block, BookingRequest } from "../../lib/models";
+import { mapBlock, mapRequest, type BlockRow, type RequestRow } from "../../lib/rows";
 import { getSupabase } from "../../lib/supabase";
 import { siteConfig } from "../../site.config";
 
@@ -26,7 +26,6 @@ export function CalendarAdmin() {
   });
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [requests, setRequests] = useState<BookingRequest[]>([]);
-  const [sync, setSync] = useState<SyncRun | null>(null);
   const [drag, setDrag] = useState<{ anchor: string; current: string } | null>(null);
   const dragRef = useRef<{ anchor: string; current: string } | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
@@ -36,15 +35,12 @@ export function CalendarAdmin() {
   const load = useCallback(async () => {
     const supabase = getSupabase();
     if (!supabase) return;
-    const [blockRes, requestRes, syncRes] = await Promise.all([
+    const [blockRes, requestRes] = await Promise.all([
       supabase.from("blocks").select("*"),
       supabase.from("booking_requests").select("*").eq("status", "pending"),
-      supabase.from("sync_runs").select("*").order("started_at", { ascending: false }).limit(1),
     ]);
     if (blockRes.data) setBlocks((blockRes.data as BlockRow[]).map(mapBlock));
     if (requestRes.data) setRequests((requestRes.data as RequestRow[]).map(mapRequest));
-    const latest = (syncRes.data as SyncRow[] | null)?.[0];
-    setSync(latest ? mapSync(latest) : null);
   }, []);
 
   useEffect(() => {
@@ -60,12 +56,7 @@ export function CalendarAdmin() {
     const { start, endInclusive } = inclusiveRange(anchor, current);
     const endExclusive = addDaysIso(endInclusive, 1);
     const covering = blocks.find((block) => rangesOverlap(start, endExclusive, block.startDate, block.endDate));
-    if (start === endInclusive && covering?.source === "airbnb") {
-      setNotice(text.airbnbLocked);
-      setEditor(null);
-      return;
-    }
-    if (start === endInclusive && covering && covering.source !== "airbnb") {
+    if (start === endInclusive && covering?.source === "admin") {
       if (editor?.id === covering.id) {
         void remove(covering.id);
         return;
@@ -79,10 +70,7 @@ export function CalendarAdmin() {
       });
       return;
     }
-    if (blocks.some((block) => block.source === "airbnb" && rangesOverlap(start, endExclusive, block.startDate, block.endDate))) {
-      setNotice(text.airbnbLocked);
-      return;
-    }
+    if (covering?.source === "request") return;
     const exact = blocks.find((block) => block.source === "admin" && block.startDate === start && block.endDate === endExclusive);
     setEditor({
       id: exact?.id,
@@ -145,7 +133,6 @@ export function CalendarAdmin() {
     <section>
       <h1 className="text-section font-bold">{text.calendarTitle}</h1>
       <p className="mt-2 max-w-2xl text-sm text-ink-soft">{text.calendarHelp}</p>
-      <p className="mt-3 text-sm text-ink-soft">{syncLine(text, sync, lang)}</p>
       {notice ? (
         <p role="status" className="mt-3 text-sm">
           {notice}
@@ -193,9 +180,7 @@ export function CalendarAdmin() {
           const block = blocks.find((item) => item.startDate <= day && day < item.endDate);
           const pending = requests.some((item) => item.arrival <= day && day < item.departure);
           const inPreview = preview ? day >= preview.start && day <= preview.endInclusive : false;
-          const tone = block?.source === "airbnb"
-            ? "bg-turquoise text-white"
-            : block?.status === "booked"
+          const tone = block?.status === "booked"
               ? "bg-sea text-white"
               : block?.status === "blocked"
                 ? "bg-terracotta text-white"
@@ -211,7 +196,6 @@ export function CalendarAdmin() {
             >
               {Number(day.slice(8))}
               {pending ? <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-amber" /> : null}
-              {block?.source === "airbnb" ? <span className="absolute bottom-1 left-1 text-[10px]">⌂</span> : null}
             </button>
           );
         })}
@@ -219,7 +203,6 @@ export function CalendarAdmin() {
       <ul className="mt-4 flex flex-wrap gap-3 text-sm">
         <li>{text.booked}</li>
         <li>{text.blocked}</li>
-        <li>{text.airbnb}</li>
         <li>{text.pending}</li>
       </ul>
       {editor ? (
@@ -255,18 +238,4 @@ export function CalendarAdmin() {
       ) : null}
     </section>
   );
-}
-
-function syncLine(
-  text: ReturnType<typeof getContent>["admin"],
-  sync: SyncRun | null,
-  lang: typeof siteConfig.adminLanguage,
-) {
-  if (!sync) return text.syncNever;
-  if (sync.error) return fill(text.syncError, { error: sync.error });
-  const time = new Intl.DateTimeFormat(lang === "sv" ? "sv-SE" : lang === "es" ? "es-ES" : "en-GB", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(sync.finishedAt ?? sync.startedAt));
-  return fill(text.syncOk, { time, imported: sync.imported, skipped: sync.skipped });
 }

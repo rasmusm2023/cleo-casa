@@ -1,4 +1,4 @@
-import type { Block, BookingRequest, NightRate, Season, Settings, SyncRun, UnavailableRange } from "./models";
+import type { Block, BookingRequest, NightRate, Season, Settings, UnavailableRange } from "./models";
 
 export type SettingsRow = {
   base_nightly_cents: number;
@@ -29,7 +29,7 @@ export type BlockRow = {
   start_date: string;
   end_date: string;
   status: "booked" | "blocked";
-  source: "admin" | "airbnb" | "request";
+  source: "admin" | "request";
   note: string | null;
   request_id: string | null;
 };
@@ -55,15 +55,6 @@ export type RequestRow = {
   status: "pending" | "accepted" | "declined";
   decided_at: string | null;
   guest_notified_at: string | null;
-};
-
-export type SyncRow = {
-  id: string;
-  started_at: string;
-  finished_at: string | null;
-  imported: number;
-  skipped: number;
-  error: string | null;
 };
 
 export function mapSettings(row: SettingsRow): Settings {
@@ -146,17 +137,6 @@ export function mapRequest(row: RequestRow): BookingRequest {
     status: row.status,
     decidedAt: row.decided_at,
     guestNotifiedAt: row.guest_notified_at,
-  };
-}
-
-export function mapSync(row: SyncRow): SyncRun {
-  return {
-    id: row.id,
-    startedAt: row.started_at,
-    finishedAt: row.finished_at,
-    imported: row.imported,
-    skipped: row.skipped,
-    error: row.error,
   };
 }
 

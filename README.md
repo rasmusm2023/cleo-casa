@@ -16,7 +16,7 @@ npx netlify dev
 
 Copy `.env.example` to `.env` first and fill in the values you have. Empty Supabase variables are fine for looking at the static pages.
 
-`netlify dev` serves the site and the Functions together (port 8888, Vite on 5173). `npm run dev` runs the site only. Booking email, the admin decision endpoint, and iCal sync need the Functions.
+`netlify dev` serves the site and the Functions together (port 8888, Vite on 5173). `npm run dev` runs the site only. Booking email and the admin decision endpoint need the Functions.
 
 The page still builds when the Supabase variables are empty. The booking section then shows a clear unavailable state and the contact email.
 
@@ -27,7 +27,7 @@ The page still builds when the Supabase variables are empty. The booking section
 | `npm run dev` | Vite dev server |
 | `npm run build` | Hosting files, static prerender, `404.html` |
 | `npm run images` | AVIF and WebP sizes from `images-src/` |
-| `npm test` | Pricing, availability, and iCal tests |
+| `npm test` | Pricing and availability tests |
 | `npm run typecheck` | Route types and `tsc` |
 | `npm run lint` | ESLint |
 
@@ -42,8 +42,6 @@ See `.env.example`.
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Browser. Public by design. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Functions only. Never prefix with `VITE_`. |
 | `RESEND_API_KEY`, `RESEND_FROM` | Functions only. `RESEND_FROM` must be an address on a domain you have verified in Resend. |
-| `AIRBNB_ICAL_URL` | Secret Airbnb export link. If this is empty, the hourly job records an error and does not delete existing Airbnb blocks. |
-| `ICAL_EXPORT_TOKEN` | Long random string. The export URL is `/api/calendar.ics?token=…`. |
 
 The owner inbox is `contactEmail` in `src/site.config.ts`, not a separate env var.
 
@@ -63,7 +61,7 @@ insert into public.admins (user_id) values ('00000000-0000-0000-0000-00000000000
 
 Admins cannot insert into `admins` from the browser. Add the next admin with SQL too.
 
-Anonymous visitors can read `settings`, `seasons`, and the view `unavailable_ranges` (start, end, and booked or blocked). Airbnb rows appear as booked. They cannot read blocks, notes, requests, or sync runs. Requests are inserted only with the service role. Accept and decline run as `accept_booking` / `decline_booking`, which are granted to `service_role` only. A date clash returns HTTP 409.
+Anonymous visitors can read `settings`, `seasons`, and the view `unavailable_ranges` (start, end, and booked or blocked). They cannot read blocks, notes, or requests. Requests are inserted only with the service role. Accept and decline run as `accept_booking` / `decline_booking`, which are granted to `service_role` only. A date clash returns HTTP 409.
 
 ## Resend
 
@@ -74,22 +72,16 @@ Verify the sending domain, then set `RESEND_FROM` to an address on it, for examp
 - Build command: `npm run build`
 - Publish directory: `build/client`
 - Functions directory: `netlify/functions` (esbuild)
-- `ical-import` is scheduled `@hourly`. It also deletes request rows whose departure is more than 24 months ago, and that scheduled query keeps a free Supabase project from pausing. The calendar block stays, without the guest's details.
+- `purge-requests` is scheduled `@hourly`. It deletes request rows whose departure is more than 24 months ago, and that scheduled query keeps a free Supabase project from pausing. The calendar block stays, without the guest's details.
 - `booking-request` is `POST /.netlify/functions/booking-request`
 - `booking-decision` is `POST /.netlify/functions/booking-decision` with the admin's Supabase access token
 - `/` redirects to the default language (HTTP 302). `/admin` is a client-side app, `noindex`, and is disallowed in `robots.txt`. Unknown URLs are the prerendered `404.html` (HTTP 404).
 
-## Airbnb calendar, both ways
+## Airbnb
 
-**Into this site.** In Airbnb, copy the listing's secret iCal URL into `AIRBNB_ICAL_URL`. The hourly job replaces rows with `source = 'airbnb'`. A range that would overlap a stay already on the calendar is skipped and counted on the admin calendar. Those days show a lock and cannot be edited in the browser.
+There is no calendar connection. When a stay is booked on Airbnb, block those dates in the admin calendar. When a request is accepted here, block the same dates in Airbnb.
 
-**Out to Airbnb.** In Airbnb's calendar import, add:
-
-```text
-https://your-domain/api/calendar.ics?token=YOUR_ICAL_EXPORT_TOKEN
-```
-
-The file lists booked and blocked ranges only. Summaries are `Booked` or `Blocked`. Guest names are not included.
+The public Airbnb link in the footer and reviews is only the listing page. It is set with `airbnbUrl` in `src/site.config.ts`.
 
 ## How dates and prices work
 

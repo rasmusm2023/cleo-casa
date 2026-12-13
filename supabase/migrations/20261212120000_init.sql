@@ -74,7 +74,7 @@ create table public.blocks (
   start_date date not null,
   end_date date not null,
   status text not null check (status in ('booked', 'blocked')),
-  source text not null check (source in ('admin', 'airbnb', 'request')),
+  source text not null check (source in ('admin', 'request')),
   note text null,
   request_id uuid null references public.booking_requests (id) on delete set null,
   check (start_date < end_date),
@@ -85,15 +85,6 @@ create index blocks_source_idx on public.blocks (source);
 create index booking_requests_email_created_idx on public.booking_requests (guest_email, created_at desc);
 create index booking_requests_ip_created_idx on public.booking_requests (ip_hash, created_at desc);
 create index booking_requests_status_idx on public.booking_requests (status, created_at desc);
-
-create table public.sync_runs (
-  id uuid primary key default gen_random_uuid(),
-  started_at timestamptz not null default now(),
-  finished_at timestamptz null,
-  imported integer not null default 0,
-  skipped integer not null default 0,
-  error text null
-);
 
 create or replace function public.is_admin()
 returns boolean
@@ -120,6 +111,7 @@ before update on public.settings
 for each row execute function public.touch_settings();
 
 -- Public calendar: dates and booked/blocked only. No notes, source, or guest data.
+-- Airbnb stays are entered by hand as admin blocks. There is no calendar sync.
 create view public.unavailable_ranges
 with (security_invoker = false) as
 select
@@ -178,41 +170,6 @@ begin
 end;
 $$;
 
-create or replace function public.replace_airbnb_blocks(ranges jsonb)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  item jsonb;
-  imported integer := 0;
-  skipped integer := 0;
-  range_start date;
-  range_end date;
-begin
-  delete from public.blocks where source = 'airbnb';
-  for item in select value from jsonb_array_elements(coalesce(ranges, '[]'::jsonb))
-  loop
-    range_start := (item->>'start')::date;
-    range_end := (item->>'end')::date;
-    if range_start is null or range_end is null or range_start >= range_end then
-      skipped := skipped + 1;
-      continue;
-    end if;
-    begin
-      insert into public.blocks (start_date, end_date, status, source)
-      values (range_start, range_end, 'booked', 'airbnb');
-      imported := imported + 1;
-    exception
-      when exclusion_violation then
-        skipped := skipped + 1;
-    end;
-  end loop;
-  return jsonb_build_object('imported', imported, 'skipped', skipped);
-end;
-$$;
-
 create or replace function public.purge_old_requests()
 returns void
 language sql
@@ -225,11 +182,9 @@ $$;
 
 revoke all on function public.accept_booking(uuid) from public, anon, authenticated;
 revoke all on function public.decline_booking(uuid) from public, anon, authenticated;
-revoke all on function public.replace_airbnb_blocks(jsonb) from public, anon, authenticated;
 revoke all on function public.purge_old_requests() from public, anon, authenticated;
 grant execute on function public.accept_booking(uuid) to service_role;
 grant execute on function public.decline_booking(uuid) to service_role;
-grant execute on function public.replace_airbnb_blocks(jsonb) to service_role;
 grant execute on function public.purge_old_requests() to service_role;
 grant execute on function public.is_admin() to anon, authenticated;
 
@@ -238,12 +193,9 @@ alter table public.settings enable row level security;
 alter table public.seasons enable row level security;
 alter table public.blocks enable row level security;
 alter table public.booking_requests enable row level security;
-alter table public.sync_runs enable row level security;
-
 revoke all on table public.admins from anon, authenticated;
 revoke all on table public.blocks from anon, authenticated;
 revoke all on table public.booking_requests from anon, authenticated;
-revoke all on table public.sync_runs from anon, authenticated;
 revoke all on table public.settings from anon, authenticated;
 revoke all on table public.seasons from anon, authenticated;
 
@@ -253,7 +205,6 @@ grant select on table public.seasons to anon, authenticated;
 grant select, insert, update, delete on table public.seasons to authenticated;
 grant select, insert, update, delete on table public.blocks to authenticated;
 grant select on table public.booking_requests to authenticated;
-grant select on table public.sync_runs to authenticated;
 grant select on public.unavailable_ranges to anon, authenticated;
 
 create policy settings_read on public.settings for select to anon, authenticated using (true);
@@ -274,4 +225,3 @@ create policy blocks_admin_delete on public.blocks for delete to authenticated
   using (public.is_admin() and source = 'admin');
 
 create policy requests_admin_select on public.booking_requests for select to authenticated using (public.is_admin());
-create policy sync_admin_select on public.sync_runs for select to authenticated using (public.is_admin());

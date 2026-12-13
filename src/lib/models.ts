@@ -28,7 +28,7 @@ export type UnavailableRange = {
   status: "booked" | "blocked";
 };
 
-export type BlockSource = "admin" | "airbnb" | "request";
+export type BlockSource = "admin" | "request";
 
 export type Block = UnavailableRange & {
   id: string;
@@ -66,15 +66,6 @@ export type BookingRequest = {
   status: RequestStatus;
   decidedAt: string | null;
   guestNotifiedAt: string | null;
-};
-
-export type SyncRun = {
-  id: string;
-  startedAt: string;
-  finishedAt: string | null;
-  imported: number;
-  skipped: number;
-  error: string | null;
 };
 
 export type Catalog = {

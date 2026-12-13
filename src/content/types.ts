@@ -174,7 +174,6 @@ export type SiteContent = {
     nextMonth: string;
     booked: string;
     blocked: string;
-    airbnb: string;
     pending: string;
     note: string;
     save: string;
@@ -185,10 +184,6 @@ export type SiteContent = {
     blockRemoved: string;
     blockError: string;
     overlap: string;
-    airbnbLocked: string;
-    syncOk: string;
-    syncError: string;
-    syncNever: string;
     requestsTitle: string;
     pendingTab: string;
     acceptedTab: string;
