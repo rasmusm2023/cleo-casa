@@ -2,9 +2,9 @@
  * Everything that changes when this repo is copied for another property.
  * Components read this file. They do not hard-code the name, currency, or colours.
  *
- * TODO: replace domain, contact email, Instagram, and Airbnb URL before launch.
- * TODO: verify the map pin (placeholder near Torrevieja centre).
+ * TODO: replace the preview domain with the real domain, and replace Instagram and Airbnb URLs before launch.
  * TODO: keep `listing` in sync with the about-stats in the content files.
+ * The map pin is the OpenStreetMap centre of Calle Ulpiano. The building number is not mapped there.
  */
 const languages = [
   { code: "en", label: "English", short: "En", intl: "en-GB", ogLocale: "en_GB" },
@@ -16,21 +16,24 @@ export type Language = (typeof languages)[number]["code"];
 
 export const siteConfig = {
   name: "Cleo Casa",
-  domain: "https://cleocasa.example",
+  domain: "https://cleo-casa.netlify.app",
   defaultLanguage: "en" as Language,
   adminLanguage: "sv" as Language,
   currency: "EUR",
   timezone: "Europe/Madrid",
-  contactEmail: "booking@example.com",
+  contactEmail: "info@cleocasa.com",
   airbnbUrl: "https://www.airbnb.com/",
   instagramUrl: "https://www.instagram.com/",
   location: {
+    streetAddress: "C. Ulpiano 70",
+    postalCode: "03182",
+    building: "Casa Ulpiano",
     locality: "Torrevieja",
     region: "Alicante",
     country: "ES",
     areaLabel: "Costa Blanca",
-    lat: 37.9775,
-    lng: -0.6822,
+    lat: 37.9764249,
+    lng: -0.6749271,
   },
   listing: {
     bedrooms: 2,

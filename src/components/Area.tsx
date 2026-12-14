@@ -25,6 +25,7 @@ export function Area({ area }: { area: SiteContent["area"] }) {
           <p className="text-eyebrow text-white/75">{area.eyebrow}</p>
           <h2 className="text-section mt-3 font-bold">{area.title}</h2>
           <p className="mt-5 max-w-xl text-white/85">{area.body}</p>
+          <p className="mt-4 max-w-xl text-sm font-semibold text-white">{area.address}</p>
           <ul className="mt-8 grid gap-5">
             {area.highlights.map((item) => (
               <li key={item.title} className="border-t border-white/20 pt-4">

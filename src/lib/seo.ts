@@ -47,6 +47,8 @@ export function vacationRentalJsonLd(lang: Language): string {
     image: `${siteConfig.domain}/images/og.jpg`,
     address: {
       "@type": "PostalAddress",
+      streetAddress: siteConfig.location.streetAddress,
+      postalCode: siteConfig.location.postalCode,
       addressLocality: siteConfig.location.locality,
       addressRegion: siteConfig.location.region,
       addressCountry: siteConfig.location.country,

@@ -168,7 +168,20 @@ summary::-webkit-details-marker {
   opacity: 1;
 }
 
+.booking-popover {
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+}
+
+.booking-calendar .day-arrival .rdp-day_button {
+  box-shadow: inset 0 0 0 2px var(--sea);
+}
+
 .leaflet-container {
+  position: relative;
+  z-index: 0;
   height: 100%;
   width: 100%;
   background: var(--sea-deep);

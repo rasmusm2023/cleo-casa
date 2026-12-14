@@ -4,7 +4,7 @@ import { defineContent } from "./types";
 // Travel times below are drafts to verify: beaches, salt lakes, golf, Alicante, Región de Murcia.
 export const content = defineContent({
   meta: {
-    title: "Cleo Casa · A sea-view flat in Torrevieja",
+    title: "Cleo Casa · A minute from the beach in Torrevieja",
     description:
       "A bright flat in Torrevieja on the Costa Blanca. White walls, a sunny terrace, and the sea a short walk away. Request your dates — nothing is charged online.",
     ogAlt: "White walls and blue sea on the Costa Blanca",
@@ -21,8 +21,8 @@ export const content = defineContent({
   },
   hero: {
     eyebrow: "Torrevieja · Costa Blanca",
-    titleLead: "Mornings with",
-    titleEmphasis: "a sea view",
+    titleLead: "One minute from",
+    titleEmphasis: "the beach",
     intro:
       "A bright flat above the Costa Blanca, with white walls, a sunny terrace, and the sea a short walk away.",
     imageAlt: "Sunlit Mediterranean coast with white buildings and blue water",
@@ -84,7 +84,7 @@ export const content = defineContent({
   about: {
     eyebrow: "About",
     title: "A white flat, close to the water",
-    body: "Cleo Casa is a small holiday flat in Torrevieja: two bedrooms, a bright living room, a simple kitchen, and a terrace for long breakfasts. The building has a communal pool. The beach is a short walk, and the promenade is an easy stroll when you want dinner out.",
+    body: "Cleo Casa is the top-floor flat in Casa Ulpiano, at C. Ulpiano 70 in Torrevieja: two bedrooms, a bright living room, a simple kitchen, and a terrace for long breakfasts. The building has a communal pool. The beach is a short walk, and the promenade is an easy stroll when you want dinner out.",
     quote: "White walls, blue water, and nowhere to be before breakfast.",
     imageAlt: "Bright living room with white walls and daylight",
     stats: [
@@ -92,12 +92,12 @@ export const content = defineContent({
       { icon: "bed", value: "2", label: "Bedrooms" },
       { icon: "bath", value: "1", label: "Bathroom" },
       { icon: "area", value: "70 m²", label: "Size" },
-      { icon: "pin", value: "5 min", label: "To the beach" },
+      { icon: "pin", value: "1 min", label: "To the beach" },
       { icon: "star", value: "4.9", label: "Rating" },
     ],
   },
   marqueeLabel: "A few words about the stay",
-  marquee: ["Sea view", "Torrevieja", "Sunny terrace", "Beach life", "Salt lakes", "Slow mornings"],
+  marquee: ["One minute to the beach", "Torrevieja", "Sunny terrace", "Beach life", "Salt lakes", "Slow mornings"],
   gallery: {
     eyebrow: "Gallery",
     title: "Light, salt air, and long afternoons",
@@ -184,6 +184,7 @@ export const content = defineContent({
     eyebrow: "The area",
     title: "Torrevieja, between the sea and the salt",
     body: "The flat sits in Torrevieja, a low-rise town on the Costa Blanca. Mornings are for the beach, evenings for the promenade. The pink salt lakes are close enough for a slow afternoon, and both Alicante and the Región de Murcia airport are a straightforward drive.",
+    address: "C. Ulpiano 70, 03182 Torrevieja, Alicante. Casa Ulpiano, top floor.",
     highlights: [
       {
         title: "Beaches",
@@ -251,14 +252,14 @@ export const content = defineContent({
       "Quiet hours are 23:00 to 08:00, including the pool.",
       "No smoking indoors. The terrace is fine.",
       "Please take the rubbish out and leave the kitchen tidy.",
-      "The exact address and entry details are sent when a request is accepted.",
+      "How to get in is sent when a request is accepted.",
     ],
     infoTitle: "Times",
     checkIn: "Check-in",
     checkOut: "Check-out",
     checkInFallback: "16:00",
     checkOutFallback: "11:00",
-    addressNote: "The street address is shared after your request is accepted.",
+    addressNote: "C. Ulpiano 70, 03182 Torrevieja, Alicante. Casa Ulpiano, top floor.",
   },
   faq: {
     title: "Questions",
@@ -334,7 +335,7 @@ export const content = defineContent({
     guestAcceptedBody:
       "Good news. Your request for {{arrival}} to {{departure}} is accepted. The total is {{total}}.",
     guestAcceptedPayment:
-      "Payment is arranged directly with us, not on the website. We will send the details separately, together with the address and how to get in.",
+      "Payment is arranged directly with us, not on the website. We will send the details separately, together with how to get in.",
     guestAcceptedClosing: "We are looking forward to it.\n{{name}}",
     guestDeclinedSubject: "About your request for {{name}}",
     guestDeclinedBody:

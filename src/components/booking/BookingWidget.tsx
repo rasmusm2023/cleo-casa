@@ -3,8 +3,9 @@ import { DayPicker } from "react-day-picker";
 import { getContent, languageMeta } from "../../content";
 import type { SiteContent } from "../../content/types";
 import { isNightUnavailable } from "../../lib/availability";
+import { isArrivalDayDisabled, isDepartureDayDisabled } from "./calendarRules";
 import { bookingRequestSchema } from "../../lib/bookingSchema";
-import { dateToIsoLocal, eachNight, isoToLocalDate, isoWeekday, todayInTimeZone } from "../../lib/dates";
+import { dateToIsoLocal, isoToLocalDate, todayInTimeZone } from "../../lib/dates";
 import { fill, formatMoney } from "../../lib/format";
 import { dayPickerLocales } from "../../lib/locales";
 import { groupRates, quoteStay, seasonForNight, type QuoteError } from "../../lib/pricing";
@@ -63,18 +64,10 @@ export function BookingWidget({ lang, content }: { lang: Language; content: Site
   const minNights = quote && !quote.ok && quote.minNights ? quote.minNights : arrivalMin;
 
   function disabled(date: Date) {
-    const iso = dateToIsoLocal(date);
-    if (iso < today) return true;
     if (!selectingDeparture || !booking.arrival) {
-      if (isNightUnavailable(iso, ranges)) return true;
-      const allowed = settings?.allowedCheckInIsodays;
-      if (allowed && allowed.length > 0 && !allowed.includes(isoWeekday(iso))) return true;
-      return false;
+      return isArrivalDayDisabled(date, today, ranges, settings?.allowedCheckInIsodays);
     }
-    if (iso <= booking.arrival) return true;
-    if (eachNight(booking.arrival, iso).some((night) => isNightUnavailable(night, ranges))) return true;
-    if (arrivalMin && eachNight(booking.arrival, iso).length < arrivalMin) return true;
-    return false;
+    return isDepartureDayDisabled(date, today, ranges, booking.arrival, arrivalMin ?? null);
   }
 
   function onSelect(range: { from?: Date; to?: Date } | undefined) {

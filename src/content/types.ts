@@ -104,6 +104,7 @@ export type SiteContent = {
     eyebrow: string;
     title: string;
     body: string;
+    address: string;
     highlights: Highlight[];
     mapLabel: string;
   };

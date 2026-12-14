@@ -35,7 +35,7 @@ export function Practical({ practical, faq }: { practical: SiteContent["practica
                 <dd className="text-2xl font-semibold">{checkOut}</dd>
               </div>
             </dl>
-            <p className="mt-4 text-sm text-ink-soft">{practical.addressNote}</p>
+            <p className="mt-4 text-sm font-semibold text-ink">{practical.addressNote}</p>
           </div>
         </div>
         <h3 className="text-card mt-14 font-semibold">{faq.title}</h3>

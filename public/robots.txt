@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /admin
 
-Sitemap: https://cleocasa.example/sitemap.xml
+Sitemap: https://cleo-casa.netlify.app/sitemap.xml

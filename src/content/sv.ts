@@ -4,7 +4,7 @@ import { defineContent } from "./types";
 // Restider är utkast att verifiera: stränder, saltsjöar, golf, Alicante, Región de Murcia.
 export const content = defineContent({
   meta: {
-    title: "Cleo Casa · Lägenhet med havsutsikt i Torrevieja",
+    title: "Cleo Casa · En minut från stranden i Torrevieja",
     description:
       "En ljus lägenhet i Torrevieja på Costa Blanca. Vita väggar, en solig terrass och havet en kort promenad bort. Skicka en förfrågan — inget betalas på sajten.",
     ogAlt: "Vita väggar och blått hav på Costa Blanca",
@@ -21,8 +21,8 @@ export const content = defineContent({
   },
   hero: {
     eyebrow: "Torrevieja · Costa Blanca",
-    titleLead: "Morgnar med",
-    titleEmphasis: "havsutsikt",
+    titleLead: "En minut från",
+    titleEmphasis: "stranden",
     intro:
       "En ljus lägenhet på Costa Blanca, med vita väggar, en solig terrass och havet en kort promenad bort.",
     imageAlt: "Soldränkt medelhavskust med vita hus och blått vatten",
@@ -84,7 +84,7 @@ export const content = defineContent({
   about: {
     eyebrow: "Om",
     title: "En vit lägenhet, nära vattnet",
-    body: "Cleo Casa är en liten semesterlägenhet i Torrevieja: två sovrum, ett ljust vardagsrum, ett enkelt kök och en terrass för långa frukostar. Huset har en gemensam pool. Stranden är en kort promenad, och strandpromenaden ligger nära när ni vill äta ute.",
+    body: "Cleo Casa är lägenheten högst upp i Casa Ulpiano, på C. Ulpiano 70 i Torrevieja: två sovrum, ett ljust vardagsrum, ett enkelt kök och en terrass för långa frukostar. Huset har en gemensam pool. Stranden är en kort promenad, och strandpromenaden ligger nära när ni vill äta ute.",
     quote: "Vita väggar, blått vatten, och ingenstans att vara före frukost.",
     imageAlt: "Ljust vardagsrum med vita väggar och dagsljus",
     stats: [
@@ -92,12 +92,12 @@ export const content = defineContent({
       { icon: "bed", value: "2", label: "Sovrum" },
       { icon: "bath", value: "1", label: "Badrum" },
       { icon: "area", value: "70 m²", label: "Yta" },
-      { icon: "pin", value: "5 min", label: "Till stranden" },
+      { icon: "pin", value: "1 min", label: "Till stranden" },
       { icon: "star", value: "4.9", label: "Betyg" },
     ],
   },
   marqueeLabel: "Några ord om vistelsen",
-  marquee: ["Havsutsikt", "Torrevieja", "Solig terrass", "Strandliv", "Saltsjöar", "Långa morgnar"],
+  marquee: ["En minut till stranden", "Torrevieja", "Solig terrass", "Strandliv", "Saltsjöar", "Långa morgnar"],
   gallery: {
     eyebrow: "Galleri",
     title: "Ljus, salt luft och långa eftermiddagar",
@@ -184,6 +184,7 @@ export const content = defineContent({
     eyebrow: "Området",
     title: "Torrevieja, mellan havet och saltet",
     body: "Lägenheten ligger i Torrevieja, en låg stad på Costa Blanca. Morgnar är till för stranden, kvällar för strandpromenaden. De rosa saltsjöarna ligger nära nog för en långsam eftermiddag, och både Alicante och Región de Murcia-flygplatsen är en rak bilväg.",
+    address: "C. Ulpiano 70, 03182 Torrevieja, Alicante. Casa Ulpiano, översta våningen.",
     highlights: [
       {
         title: "Stränder",
@@ -251,14 +252,14 @@ export const content = defineContent({
       "Tysta timmar är 23:00 till 08:00, även vid poolen.",
       "Ingen rökning inomhus. Terrassen går bra.",
       "Ta ut soporna och lämna köket städat.",
-      "Den exakta adressen och inpasseringen skickas när en förfrågan accepteras.",
+      "Hur ni kommer in skickas när en förfrågan accepteras.",
     ],
     infoTitle: "Tider",
     checkIn: "Incheckning",
     checkOut: "Utcheckning",
     checkInFallback: "16:00",
     checkOutFallback: "11:00",
-    addressNote: "Gatuadressen delas när förfrågan har accepterats.",
+    addressNote: "C. Ulpiano 70, 03182 Torrevieja, Alicante. Casa Ulpiano, översta våningen.",
   },
   faq: {
     title: "Frågor",
@@ -334,7 +335,7 @@ export const content = defineContent({
     guestAcceptedBody:
       "Goda nyheter. Din förfrågan för {{arrival}} till {{departure}} är accepterad. Totalt {{total}}.",
     guestAcceptedPayment:
-      "Betalning ordnas direkt med oss, inte på webbplatsen. Vi skickar uppgifterna separat, tillsammans med adressen och hur ni kommer in.",
+      "Betalning ordnas direkt med oss, inte på webbplatsen. Vi skickar uppgifterna separat, tillsammans med hur ni kommer in.",
     guestAcceptedClosing: "Vi ser fram emot det.\n{{name}}",
     guestDeclinedSubject: "Om din förfrågan för {{name}}",
     guestDeclinedBody:

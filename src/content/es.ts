@@ -4,7 +4,7 @@ import { defineContent } from "./types";
 // Los tiempos de viaje son borradores para verificar: playas, salinas, golf, Alicante, Región de Murcia.
 export const content = defineContent({
   meta: {
-    title: "Cleo Casa · Un piso con vistas al mar en Torrevieja",
+    title: "Cleo Casa · A un minuto de la playa en Torrevieja",
     description:
       "Un piso luminoso en Torrevieja, en la Costa Blanca. Paredes encaladas, una terraza al sol y el mar a un corto paseo. Envía una solicitud: en esta web no se paga nada.",
     ogAlt: "Paredes blancas y mar azul en la Costa Blanca",
@@ -21,8 +21,8 @@ export const content = defineContent({
   },
   hero: {
     eyebrow: "Torrevieja · Costa Blanca",
-    titleLead: "Mañanas con",
-    titleEmphasis: "vistas al mar",
+    titleLead: "A un minuto",
+    titleEmphasis: "de la playa",
     intro:
       "Un piso luminoso en la Costa Blanca, con paredes encaladas, una terraza al sol y el mar a un corto paseo.",
     imageAlt: "Costa mediterránea al sol, con casas blancas y agua azul",
@@ -84,7 +84,7 @@ export const content = defineContent({
   about: {
     eyebrow: "El piso",
     title: "Un piso blanco, cerca del agua",
-    body: "Cleo Casa es un piso pequeño de vacaciones en Torrevieja: dos dormitorios, un salón luminoso, una cocina sencilla y una terraza para desayunos largos. El edificio tiene piscina comunitaria. La playa está a un corto paseo, y el paseo marítimo queda cerca cuando apetece cenar fuera.",
+    body: "Cleo Casa es el piso de la última planta en Casa Ulpiano, en C. Ulpiano 70, Torrevieja: dos dormitorios, un salón luminoso, una cocina sencilla y una terraza para desayunos largos. El edificio tiene piscina comunitaria. La playa está a un corto paseo, y el paseo marítimo queda cerca cuando apetece cenar fuera.",
     quote: "Paredes blancas, agua azul, y ningún sitio al que llegar antes del desayuno.",
     imageAlt: "Salón luminoso con paredes blancas y luz de día",
     stats: [
@@ -92,12 +92,12 @@ export const content = defineContent({
       { icon: "bed", value: "2", label: "Dormitorios" },
       { icon: "bath", value: "1", label: "Baño" },
       { icon: "area", value: "70 m²", label: "Superficie" },
-      { icon: "pin", value: "5 min", label: "A la playa" },
+      { icon: "pin", value: "1 min", label: "A la playa" },
       { icon: "star", value: "4.9", label: "Valoración" },
     ],
   },
   marqueeLabel: "Algunas palabras sobre la estancia",
-  marquee: ["Vistas al mar", "Torrevieja", "Terraza al sol", "Vida de playa", "Salinas", "Mañanas lentas"],
+  marquee: ["A un minuto de la playa", "Torrevieja", "Terraza al sol", "Vida de playa", "Salinas", "Mañanas lentas"],
   gallery: {
     eyebrow: "Galería",
     title: "Luz, aire salado y tardes largas",
@@ -184,6 +184,7 @@ export const content = defineContent({
     eyebrow: "La zona",
     title: "Torrevieja, entre el mar y la sal",
     body: "El piso está en Torrevieja, una ciudad baja de la Costa Blanca. Las mañanas son de playa y las noches del paseo. Las salinas rosas quedan cerca para una tarde lenta, y tanto Alicante como el aeropuerto de la Región de Murcia son un trayecto sencillo en coche.",
+    address: "C. Ulpiano 70, 03182 Torrevieja, Alicante. Casa Ulpiano, última planta.",
     highlights: [
       {
         title: "Playas",
@@ -251,14 +252,14 @@ export const content = defineContent({
       "El silencio es de 23:00 a 08:00, también en la piscina.",
       "No se fuma dentro. En la terraza sí.",
       "Baja la basura y deja la cocina recogida.",
-      "La dirección exacta y el acceso se envían cuando se acepta la solicitud.",
+      "Cómo entrar se envía cuando se acepta la solicitud.",
     ],
     infoTitle: "Horarios",
     checkIn: "Entrada",
     checkOut: "Salida",
     checkInFallback: "16:00",
     checkOutFallback: "11:00",
-    addressNote: "La dirección se comparte cuando la solicitud está aceptada.",
+    addressNote: "C. Ulpiano 70, 03182 Torrevieja, Alicante. Casa Ulpiano, última planta.",
   },
   faq: {
     title: "Preguntas",
@@ -334,7 +335,7 @@ export const content = defineContent({
     guestAcceptedBody:
       "Buenas noticias. Tu solicitud del {{arrival}} al {{departure}} está aceptada. El total es {{total}}.",
     guestAcceptedPayment:
-      "El pago se acuerda directamente con nosotros, no en la web. Enviaremos los datos aparte, junto con la dirección y cómo entrar.",
+      "El pago se acuerda directamente con nosotros, no en la web. Enviaremos los datos aparte, junto con cómo entrar.",
     guestAcceptedClosing: "Nos hace ilusión.\n{{name}}",
     guestDeclinedSubject: "Sobre tu solicitud para {{name}}",
     guestDeclinedBody:

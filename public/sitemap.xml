@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cleocasa.example/en</loc></url>
-  <url><loc>https://cleocasa.example/en/privacy</loc></url>
-  <url><loc>https://cleocasa.example/sv</loc></url>
-  <url><loc>https://cleocasa.example/sv/privacy</loc></url>
-  <url><loc>https://cleocasa.example/es</loc></url>
-  <url><loc>https://cleocasa.example/es/privacy</loc></url>
+  <url><loc>https://cleo-casa.netlify.app/en</loc></url>
+  <url><loc>https://cleo-casa.netlify.app/en/privacy</loc></url>
+  <url><loc>https://cleo-casa.netlify.app/sv</loc></url>
+  <url><loc>https://cleo-casa.netlify.app/sv/privacy</loc></url>
+  <url><loc>https://cleo-casa.netlify.app/es</loc></url>
+  <url><loc>https://cleo-casa.netlify.app/es/privacy</loc></url>
 </urlset>
